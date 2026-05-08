@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día de las Madres</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--rose:      #e8607a;
+--rose-deep: #c0395a;
+--blush:     #f7c5d0;
+--petal:     #fde8ee;
+--mauve:     #c47e9a;
+--lilac:     #d4a8c7;
+--gold:      #c9966a;
+--cream:     #fdf6f0;
+--soft-white:#fffaf8;
+--text-dark: #4a2535;
+--text-mid:  #7a4560;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+background: linear-gradient(135deg, #f9e8f0 0%, #fdf0f5 40%, #f5e8f7 100%);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+font-family: 'Cormorant Garamond', serif;
+overflow-x: hidden;
+padding: 30px 16px;
+}
+.petals-layer {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+.petal {
+position: absolute;
+top: -60px;
+left: var(--pl);
+font-size: var(--ps);
+animation: petalFall var(--pd) linear infinite;
+animation-delay: var(--pdelay);
+opacity: 0.75;
+filter: drop-shadow(0 2px 4px rgba(200,100,120,0.2));
+}
+@keyframes petalFall {
+0%   { transform: translateY(0)   rotate(0deg)   translateX(0px);  opacity: 0; }
+10%  { opacity: 0.8; }
+85%  { opacity: 0.6; }
+100% { transform: translateY(110vh) rotate(360deg) translateX(var(--px)); opacity: 0; }
+}
+.sparkle {
+position: fixed;
+width: 5px; height: 5px;
+background: radial-gradient(circle, #f9c8d8, #e8607a);
+border-radius: 50%;
+pointer-events: none;
+z-index: 0;
+animation: sparklePop var(--sp-d) ease-in-out infinite;
+animation-delay: var(--sp-delay);
+left: var(--sp-x);
+top:  var(--sp-y);
+}
+@keyframes sparklePop {
+0%,100% { transform: scale(0); opacity: 0; }
+50%     { transform: scale(1); opacity: 0.9; }
+}
+.heart-float {
+position: fixed;
+font-size: var(--hs);
+pointer-events: none;
+z-index: 0;
+bottom: -40px;
+left: var(--hx);
+animation: heartRise var(--hd) ease-in infinite;
+animation-delay: var(--hdelay);
+}
+@keyframes heartRise {
+0%   { transform: translateY(0) scale(0.7) rotate(-10deg); opacity: 0; }
+15%  { opacity: 0.7; }
+80%  { opacity: 0.3; }
+100% { transform: translateY(-110vh) scale(1.1) rotate(15deg); opacity: 0; }
+}
+.card {
+position: relative;
+z-index: 10;
+width: 500px;
+max-width: 96vw;
+background: var(--soft-white);
+border-radius: 12px;
+overflow: hidden;
+box-shadow:
+  0 8px 40px rgba(192,57,90,0.18),
+  0 2px 12px rgba(192,57,90,0.1),
+  0 0 0 1px rgba(232,96,122,0.12);
+animation: cardIn 1.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes cardIn {
+from { opacity: 0; transform: translateY(40px) scale(0.94); }
+to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+.banner {
+background: linear-gradient(135deg, var(--rose-deep) 0%, var(--rose) 50%, var(--mauve) 100%);
+padding: 28px 30px 22px;
+position: relative;
+overflow: hidden;
+}
+.banner::before {
+content: '';
+position: absolute;
+inset: 0;
+background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='<http://www.w3.org/2000/svg>'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M30 0C13.4 0 0 13.4 0 30s13.4 30 30 30 30-13.4 30-30S46.6 0 30 0zm0 54C16.7 54 6 43.3 6 30S16.7 6 30 6s24 10.7 24 24-10.7 24-24 24z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.banner-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 10px;
+animation: fadeUp 0.7s 0.4s both;
+}
+.banner-flowers { font-size: 1.8rem; letter-spacing: 4px; }
+.banner-date {
+font-family: 'Cormorant Garamond', serif;
+color: rgba(255,255,255,0.8);
+font-size: 0.75rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+}
+.banner-title-small {
+font-family: 'Cormorant Garamond', serif;
+color: rgba(255,255,255,0.85);
+font-size: 0.8rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+text-align: center;
+animation: fadeUp 0.7s 0.5s both;
+}
+.banner-title-main {
+font-family: 'Dancing Script', cursive;
+color: #fff;
+font-size: 3.2rem;
+text-align: center;
+line-height: 1.1;
+text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+animation: fadeUp 0.7s 0.6s both;
+}
+.banner-heart {
+text-align: center;
+font-size: 1.6rem;
+animation: heartBeat 1.4s ease-in-out infinite, fadeUp 0.7s 0.7s both;
+margin-top: 4px;
+}
+@keyframes heartBeat {
+0%,100% { transform: scale(1); }
+14%      { transform: scale(1.25); }
+28%      { transform: scale(1); }
+42%      { transform: scale(1.15); }
+56%      { transform: scale(1); }
+}
+.wave-div {
+display: block;
+width: 100%;
+height: 40px;
+margin-top: -1px;
+}
+.body {
+padding: 10px 34px 32px;
+background: var(--soft-white);
+}
+.photo-zone {
+position: relative;
+width: 100%;
+aspect-ratio: 4/3;
+background: linear-gradient(145deg, var(--petal), #fce4ec);
+border: 2px dashed var(--blush);
+border-radius: 8px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+cursor: pointer;
+transition: border-color 0.3s, box-shadow 0.3s;
+animation: fadeUp 0.8s 0.9s both;
+margin-bottom: 24px;
+}
+.photo-zone:hover {
+border-color: var(--rose);
+box-shadow: 0 0 0 4px rgba(232,96,122,0.1);
+}
+.photo-zone input[type="file"] {
+position: absolute;
+inset: 0;
+opacity: 0;
+cursor: pointer;
+width: 100%;
+height: 100%;
+z-index: 3;
+}
+.photo-zone img.uploaded {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 6px;
+z-index: 2;
+}
+.photo-placeholder {
+text-align: center;
+pointer-events: none;
+z-index: 1;
+padding: 20px;
+}
+.photo-placeholder .icon {
+font-size: 2.8rem;
+display: block;
+animation: floatIcon 3s ease-in-out infinite;
+margin-bottom: 8px;
+}
+@keyframes floatIcon {
+0%,100% { transform: translateY(0); }
+50%      { transform: translateY(-8px); }
+}
+.photo-placeholder p {
+color: var(--mauve);
+font-family: 'Cormorant Garamond', serif;
+font-size: 0.95rem;
+font-style: italic;
+line-height: 1.5;
+}
+.photo-rose {
+position: absolute;
+font-size: 1.4rem;
+z-index: 4;
+pointer-events: none;
+line-height: 1;
+filter: drop-shadow(0 1px 3px rgba(192,57,90,0.3));
+}
+.photo-rose.tl { top: 6px;  left: 6px; }
+.photo-rose.tr { top: 6px;  right: 6px;  transform: scaleX(-1); }
+.photo-rose.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.photo-rose.br { bottom: 6px; right: 6px; transform: scale(-1,-1); }
+.message-section {
+text-align: center;
+animation: fadeUp 0.8s 1.1s both;
+margin-bottom: 22px;
+}
+.message-name {
+font-family: 'Dancing Script', cursive;
+font-size: 1.8rem;
+color: var(--rose-deep);
+margin-bottom: 4px;
+}
+.message-body {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.05rem;
+color: var(--text-mid);
+line-height: 1.85;
+font-style: italic;
+padding: 0 10px;
+}
+.message-body .highlight {
+color: var(--rose-deep);
+font-weight: 600;
+font-style: normal;
+}
+.info-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 22px;
+animation: fadeUp 0.8s 1.2s both;
+}
+.info-block {
+background: linear-gradient(135deg, #fff5f7, var(--petal));
+border: 1px solid rgba(232,96,122,0.18);
+border-radius: 8px;
+padding: 11px 14px;
+position: relative;
+}
+.info-block::after {
+content: '';
+position: absolute;
+bottom: 0; left: 14px; right: 14px;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(--rose), transparent);
+border-radius: 2px;
+opacity: 0.4;
+}
+.info-label {
+font-family: 'Cormorant Garamond', serif;
+font-size: 0.68rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(--mauve);
+display: flex;
+align-items: center;
+gap: 5px;
+margin-bottom: 5px;
+}
+.info-input {
+background: transparent;
+border: none;
+outline: none;
+font-family: 'Cormorant Garamond', serif;
+font-size: 0.97rem;
+color: var(--text-dark);
+width: 100%;
+letter-spacing: 0.03em;
+}
+.info-input::placeholder { color: rgba(122,69,96,0.35); font-style: italic; }
+.info-input:focus { border-bottom: 1px solid rgba(232,96,122,0.4); }
+.quote-block {
+background: linear-gradient(135deg, rgba(232,96,122,0.07), rgba(212,168,199,0.1));
+border-left: 3px solid var(--rose);
+border-radius: 0 8px 8px 0;
+padding: 14px 18px;
+margin-bottom: 22px;
+animation: fadeUp 0.8s 1.3s both;
+}
+.quote-text {
+font-family: 'Playfair Display', serif;
+font-style: italic;
+font-size: 0.92rem;
+color: var(--text-mid);
+line-height: 1.7;
+}
+.quote-author {
+font-family: 'Cormorant Garamond', serif;
+font-size: 0.78rem;
+color: var(--mauve);
+letter-spacing: 0.15em;
+margin-top: 6px;
+text-align: right;
+}
+.bottom-section {
+display: flex;
+align-items: center;
+justify-content: space-between;
+animation: fadeUp 0.8s 1.4s both;
+}
+.signature-wrap {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+.signature-label {
+font-family: 'Cormorant Garamond', serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--mauve);
+}
+.signature-name {
+font-family: 'Dancing Script', cursive;
+font-size: 1.5rem;
+color: var(--rose-deep);
+}
+.signature-input {
+background: transparent;
+border: none;
+outline: none;
+border-bottom: 1px dashed rgba(192,57,90,0.3);
+font-family: 'Dancing Script', cursive;
+font-size: 1.5rem;
+color: var(--rose-deep);
+width: 160px;
+}
+.signature-input::placeholder { color: rgba(192,57,90,0.3); }
+.bottom-flowers {
+font-size: 2rem;
+animation: sway 3s ease-in-out infinite;
+filter: drop-shadow(0 2px 6px rgba(192,57,90,0.3));
+}
+@keyframes sway {
+0%,100% { transform: rotate(-8deg) scale(1); }
+50%      { transform: rotate(8deg) scale(1.08); }
+}
+.btn-save {
+display: block;
+margin: 26px auto 0;
+background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+border: none;
+color: #fff;
+font-family: 'Cormorant Garamond', serif;
+font-size: 1rem;
+letter-spacing: 0.18em;
+padding: 11px 32px;
+border-radius: 40px;
+cursor: pointer;
+box-shadow: 0 4px 20px rgba(192,57,90,0.35);
+transition: all 0.3s;
+animation: fadeUp 0.8s 1.5s both;
+}
+.btn-save:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 30px rgba(192,57,90,0.45);
+}
+.ribbon {
+position: absolute;
+top: 0; right: 24px;
+width: 36px;
+background: linear-gradient(180deg, #fff5f7, var(--blush));
+height: 60px;
+clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+box-shadow: 0 4px 12px rgba(192,57,90,0.2);
+display: flex;
+align-items: flex-start;
+justify-content: center;
+padding-top: 8px;
+font-size: 1rem;
+z-index: 5;
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+.shimmer-line {
+position: absolute;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+width: 60%;
+animation: shimmer 3s linear infinite;
+left: -60%;
+}
+@keyframes shimmer {
+0%   { left: -60%; }
+100% { left: 120%; }
+}
+@media (max-width: 500px) {
+.banner-title-main { font-size: 2.4rem; }
+.info-row { grid-template-columns: 1fr; }
+.body { padding: 10px 20px 26px; }
+}
+</style>
+</head>
+<body>
+<div class="petals-layer" id="petals"></div>
+<div id="hearts"></div>
+<div id="sparkles"></div>
+<div class="card" id="the-card">
+<div class="ribbon">🌸</div>
+<div class="banner">
+<div class="shimmer-line" style="top:30%;animation-delay:0s"></div>
+<div class="shimmer-line" style="top:60%;animation-delay:1.5s"></div>
+<div class="banner-top">
+  <div class="banner-flowers">🌷🌸🌺</div>
+  <div class="banner-date">10 de Mayo · 2025</div>
+</div>
+<p class="banner-title-small">— con todo el amor del mundo —</p>
+<h1 class="banner-title-main">Feliz Día,<br>Mamá</h1>
+<div class="banner-heart">💖</div>
+</div>
+<svg class="wave-div" viewBox="0 0 500 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,0 C80,40 170,40 250,20 C330,0 420,0 500,20 L500,0 Z" fill="url(#waveGrad)"/>
+<defs>
+  <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#c0395a"/>
+    <stop offset="50%"  stop-color="#e8607a"/>
+    <stop offset="100%" stop-color="#c47e9a"/>
+  </linearGradient>
+</defs>
+</svg>
+<div class="body">
+<div class="photo-zone" id="photoZone">
+  <input type="file" accept="image/*" id="photoInput">
+  <div class="photo-placeholder" id="placeholder">
+    <span class="icon">📷</span>
+    <p>Toca aquí para agregar<br>tu foto especial 🌸</p>
+  </div>
+  <span class="photo-rose tl">🌷</span>
+  <span class="photo-rose tr">🌷</span>
+  <span class="photo-rose bl">🌸</span>
+  <span class="photo-rose br">🌸</span>
+</div>
+<div class="message-section">
+  <div class="message-name">Para ti, mamá 🌹</div>
+  <p class="message-body">
+    Gracias por cada abrazo, cada sonrisa y cada momento<br>
+    que hiciste <span class="highlight">todo más bonito</span>.<br>
+    Hoy y siempre, eres lo más especial de nuestra vida.
+  </p>
+</div>
+<div class="info-row">
+  <div class="info-block">
+    <div class="info-label">🌸 Fecha</div>
+    <input class="info-input" placeholder="10 de Mayo" maxlength="20">
+  </div>
+  <div class="info-block">
+    <div class="info-label">🕐 Hora</div>
+    <input class="info-input" placeholder="15:00 hrs" maxlength="16">
+  </div>
+  <div class="info-block">
+    <div class="info-label">📍 Lugar</div>
+    <input class="info-input" placeholder="Casa familiar" maxlength="22">
+  </div>
+  <div class="info-block">
+    <div class="info-label">💌 Para</div>
+    <input class="info-input" placeholder="Nombre de mamá" maxlength="22">
+  </div>
+</div>
+<div class="quote-block">
+  <p class="quote-text">
+    "Una madre es aquella que ocupa el lugar de todos los demás,
+    pero cuyo lugar nadie puede ocupar."
+  </p>
+  <p class="quote-author">— Cardinal Mermillod</p>
+</div>
+<div class="bottom-section">
+  <div class="signature-wrap">
+    <span class="signature-label">Con amor,</span>
+    <input class="signature-input" placeholder="Tu nombre" maxlength="22">
+  </div>
+  <div class="bottom-flowers">💐</div>
+</div>
+<button class="btn-save" onclick="downloadCard()">🌷 Guardar Tarjeta</button>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const petalTypes = ['🌸','🌷','🌺','🌹','💮'];
+const petalsEl = document.getElementById('petals');
+for (let i = 0; i < 28; i++) {
+const p = document.createElement('div');
+p.className = 'petal';
+const px = (Math.random()-0.5)*120;
+p.style.cssText = `
+  --pl: ${Math.random()*105}%;
+  --ps: ${0.9+Math.random()*1.2}rem;
+  --pd: ${5+Math.random()*9}s;
+  --pdelay: ${Math.random()*10}s;
+  --px: ${px}px;
+`;
+p.textContent = petalTypes[Math.floor(Math.random()*petalTypes.length)];
+petalsEl.appendChild(p);
+}
+const heartsEl = document.getElementById('hearts');
+const heartTypes = ['💖','💗','💓','💕','🩷'];
+for (let i = 0; i < 10; i++) {
+const h = document.createElement('div');
+h.className = 'heart-float';
+h.textContent = heartTypes[i%heartTypes.length];
+h.style.cssText = `
+  --hs: ${0.8+Math.random()*1}rem;
+  --hx: ${Math.random()*100}%;
+  --hd: ${6+Math.random()*8}s;
+  --hdelay: ${Math.random()*8}s;
+`;
+heartsEl.appendChild(h);
+}
+const sparklesEl = document.getElementById('sparkles');
+for (let i = 0; i < 20; i++) {
+const s = document.createElement('div');
+s.className = 'sparkle';
+s.style.cssText = `
+  --sp-x: ${Math.random()*100}%;
+  --sp-y: ${Math.random()*100}%;
+  --sp-d: ${1+Math.random()*3}s;
+  --sp-delay: ${Math.random()*4}s;
+  width: ${3+Math.random()*5}px;
+  height: ${3+Math.random()*5}px;
+`;
+sparklesEl.appendChild(s);
+}
+document.getElementById('photoInput').addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (!file) return;
+const url = URL.createObjectURL(file);
+document.getElementById('placeholder').style.display = 'none';
+const img = document.createElement('img');
+img.className = 'uploaded';
+img.src = url;
+document.getElementById('photoZone').appendChild(img);
+});
+async function downloadCard() {
+const btn = document.querySelector('.btn-save');
+btn.textContent = '⏳ Generando...';
+btn.disabled = true;
+try {
+  const canvas = await html2canvas(document.getElementById('the-card'), {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#fffaf8',
+    ignoreElements: el => el.tagName === 'INPUT' && el.type === 'file'
+  });
+  const link = document.createElement('a');
+  link.download = 'feliz-dia-mama.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+} catch(e) {
+  alert('Error al guardar.');
+}
+btn.textContent = '🌷 Guardar Tarjeta';
+btn.disabled = false;
+}
+</script>
+</body>
+</html>
